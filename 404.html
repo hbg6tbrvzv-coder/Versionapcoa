@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>G12 Money v5.8 Bank Filters</title>
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="icon" type="image/png" href="app-icon.png">
+<style>
+:root{--bg:#f3f4f6;--ink:#0f172a;--muted:#6b7280;--line:#e5e7eb;--dark1:#111827;--dark2:#293447;--green:#16a34a;--yellow:#d97706;--red:#dc2626;--shadow:0 10px 30px rgba(15,23,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.wrap{max-width:980px;margin:0 auto;padding:0 14px 100px}
+.header{margin:0 -14px 16px;padding:18px 16px 14px;background:linear-gradient(180deg,var(--dark1),var(--dark2));color:white;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
+h1{font-size:28px;font-weight:950;letter-spacing:-.04em;margin:0}.sub{margin-top:7px;color:#d1d5db;font-weight:850;font-size:15px}.monthbar{display:flex;align-items:center;gap:8px;margin-top:12px}.monthbar button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 12px}.monthbar .m{font-weight:950;flex:1;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:14px;min-height:82px}.box.click{cursor:pointer}.k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d1d5db;font-weight:900}.v{font-size:24px;font-weight:950;letter-spacing:-.03em;margin-top:8px}
+.big{grid-column:1/-1;background:#fff;color:var(--ink);border-radius:20px;padding:14px;border:2px solid transparent}.big.green{border-color:#bbf7d0;background:linear-gradient(180deg,#fff,#f0fdf4)}.big.yellow{border-color:#fde68a;background:linear-gradient(180deg,#fff,#fffbeb)}.big.red{border-color:#fecaca;background:linear-gradient(180deg,#fff,#fef2f2)}.big-title{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;font-weight:900}.big-value{font-size:28px;font-weight:950;letter-spacing:-.04em;margin-top:3px}.status{float:right;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:950}.status.green{background:#dcfce7;color:#166534}.status.yellow{background:#fef3c7;color:#92400e}.status.red{background:#fee2e2;color:#991b1b}.bar{height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:12px;position:relative}.bar span{display:block;height:100%;width:0;background:var(--green)}.bar span.green{background:#16a34a}.bar span.yellow{background:#d97706}.bar span.red{background:#dc2626}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}.pill{border:1px solid #d1d5db;border-radius:999px;background:#fff;color:#111827;padding:12px 8px;font-size:13px;font-weight:950}.pill.active{background:#111827;color:white}.section{display:none}.section.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin:12px 0}.card h2{margin:0 0 12px;font-size:20px}.subcard{border:1px dashed #d1d5db;border-radius:18px;padding:14px;background:#fafafa}.small{font-size:12px;color:var(--muted);font-weight:750;line-height:1.35}.small2{font-size:13px;color:#4b5563;font-weight:800;line-height:1.45}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;font-weight:950;margin:0 0 6px}input,select,textarea{width:100%;border:1px solid #d1d5db;border-radius:14px;padding:13px 12px;font-size:16px;background:white;color:#111827;font-weight:780}textarea{min-height:88px;resize:vertical}button{border:0;border-radius:15px;padding:13px 14px;background:#111827;color:white;font-weight:950;font-size:15px}button.secondary{background:white;color:#1d4ed8;border:1px solid #d1d5db}button.danger{background:#fee2e2;color:#991b1b}
+.credit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.credit-box{border:1px solid #e5e7eb;border-radius:18px;padding:12px;background:#fafafa}.k2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;font-weight:900}.v2{font-size:18px;font-weight:950;margin-top:6px}.note{border:1px dashed #cbd5e1;border-radius:16px;padding:12px;background:#fafafa;color:#4b5563;font-weight:760;line-height:1.35}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+.list-item{border:1px solid #e5e7eb;border-radius:18px;padding:14px;background:white;margin:10px 0;cursor:pointer}.list-item.fixed{background:#fff7ed;border-color:#fed7aa}.li-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.li-title{font-size:17px;font-weight:950}.amt{font-size:18px;font-weight:950;white-space:nowrap}.meta{font-size:13px;color:#6b7280;font-weight:780;line-height:1.4;margin-top:4px}.tag{display:inline-block;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:950;margin-top:8px}.tag.blue{background:#dbeafe;color:#1d4ed8}.tag.green{background:#dcfce7;color:#166534}.tag.orange{background:#ffedd5;color:#9a3412}.tag.red{background:#fee2e2;color:#991b1b}.box.budget-box{background:rgba(22,163,74,.13);border-color:rgba(34,197,94,.28)}.box.budget-box .v{color:#dcfce7}.box.immediate-box{background:rgba(217,119,6,.16);border-color:rgba(245,158,11,.35)}.box.immediate-box .v{color:#fed7aa}.credit-card-section{border-color:#fecaca;background:linear-gradient(180deg,#fff,#fff5f5)}.credit-box.credit-red{background:#fef2f2;border-color:#fecaca}.credit-box.credit-red .k2{color:#991b1b}.credit-box.credit-red .v2{color:#dc2626}.color-legend{display:flex;flex-wrap:wrap;gap:8px;margin:-2px 0 12px}.legend-pill{border-radius:999px;padding:7px 9px;font-size:11px;font-weight:950}.legend-pill.red{background:#fee2e2;color:#991b1b}.legend-pill.orange{background:#ffedd5;color:#9a3412}.legend-pill.green{background:#dcfce7;color:#166534}.list-item.payment-credit{background:#fff1f2;border-color:#fecaca}.list-item.payment-credit .amt,.list-item.payment-credit .li-title{color:#b91c1c}.list-item.payment-immediate{background:#fff7ed;border-color:#fed7aa}.list-item.payment-immediate .amt{color:#c2410c}.list-item.budget-ok{background:#f0fdf4;border-color:#bbf7d0}.budget-positive{color:#16a34a!important}
+
+.payment-summary-section{border-color:#dbeafe;background:linear-gradient(180deg,#fff,#f8fafc)}
+.payment-summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0 12px}
+.payment-total-box{border:1px solid #e5e7eb;border-radius:18px;padding:12px;background:#fafafa}
+.payment-total-box.red{background:#fef2f2;border-color:#fecaca}.payment-total-box.red .k2{color:#991b1b}.payment-total-box.red .v2{color:#dc2626}
+.payment-total-box.orange{background:#fff7ed;border-color:#fed7aa}.payment-total-box.orange .k2{color:#9a3412}.payment-total-box.orange .v2{color:#c2410c}
+.payment-total-box.green{background:#f0fdf4;border-color:#bbf7d0}.payment-total-box.green .k2{color:#166534}.payment-total-box.green .v2{color:#16a34a}
+.pay-lists{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.pay-list-title{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:950;margin:6px 0}.pay-list-title.red{color:#b91c1c}.pay-list-title.orange{color:#c2410c}.mini-exp{border:1px solid #e5e7eb;border-radius:14px;padding:10px;margin:8px 0;background:white}.mini-exp.red{background:#fff1f2;border-color:#fecaca}.mini-exp.orange{background:#fff7ed;border-color:#fed7aa}.mini-exp .mh{display:flex;justify-content:space-between;gap:10px;font-weight:950}.mini-exp .mm{font-size:12px;color:#64748b;font-weight:800;margin-top:4px;line-height:1.35}
+.recent-menu{margin-top:10px;background:#fff;border:1px solid #fed7aa;border-radius:20px;box-shadow:0 18px 40px rgba(15,23,42,.18);padding:12px;color:#111827}
+.recent-menu.hidden{display:none}.recent-menu-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.recent-menu-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#9a3412;font-weight:950}.recent-menu-close{width:34px;height:34px;border-radius:999px;padding:0;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}.recent-exp{border:1px solid #e5e7eb;border-radius:16px;padding:11px;margin:8px 0;background:#fff;cursor:pointer}.recent-exp:active{transform:scale(.99)}.recent-exp .rh{display:flex;justify-content:space-between;gap:10px;font-weight:950}.recent-exp .ra{white-space:nowrap}.recent-exp .rm{font-size:12px;color:#64748b;font-weight:800;margin-top:4px;line-height:1.35}.recent-exp.credit{background:#fff1f2;border-color:#fecaca}.recent-exp.credit .ra{color:#dc2626}.recent-exp.immediate{background:#fff7ed;border-color:#fed7aa}.recent-exp.immediate .ra{color:#c2410c}
+@media(max-width:640px){.payment-summary-grid,.pay-lists{grid-template-columns:1fr}}
+.method-card{border-color:#bfdbfe;background:linear-gradient(180deg,#fff,#eff6ff)}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.method-grid div{border:1px solid #dbeafe;border-radius:16px;background:#fff;padding:12px}.method-grid b{display:block;font-size:13px;font-weight:950;color:#1e3a8a}.method-grid span{display:block;margin-top:5px;font-size:12px;font-weight:800;color:#64748b}@media(max-width:640px){.method-grid{grid-template-columns:1fr}}
+
+
+.chart{height:220px;border:1px solid #e5e7eb;border-radius:18px;background:#fafafa;padding:10px;margin-top:8px}.chart canvas{width:100%;height:170px;display:block}.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:850;color:#4b5563}.dot{width:10px;height:10px;border-radius:999px;display:inline-block}.dot.green{background:#16a34a}.dot.yellow{background:#d97706}.dot.red{background:#dc2626}.dot.gray{background:#9ca3af}
+.insight{background:linear-gradient(180deg,#ffffff,#f8fafc);border:1px solid #dbe2ea}.insight-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.insight-title{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#64748b;font-weight:950}.insight-main{font-size:34px;line-height:1;font-weight:980;letter-spacing:-.05em;margin-top:4px}.insight-sub{font-size:13px;color:#64748b;font-weight:850;margin-top:6px}.forecast-pill{border-radius:999px;padding:9px 11px;font-size:12px;font-weight:950;white-space:nowrap}.forecast-pill.green{background:#dcfce7;color:#166534}.forecast-pill.yellow{background:#fef3c7;color:#92400e}.forecast-pill.red{background:#fee2e2;color:#991b1b}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{border:1px solid #e2e8f0;border-radius:18px;padding:12px;background:#fff}.metric .mk{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#64748b;font-weight:950}.metric .mv{font-size:20px;font-weight:980;margin-top:5px;letter-spacing:-.03em}.metric.good .mv{color:#16a34a}.metric.warn .mv{color:#d97706}.metric.bad .mv{color:#dc2626}.progress-track{position:relative;height:18px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:12px}.progress-plan{position:absolute;top:0;bottom:0;width:3px;background:#111827;opacity:.55}.progress-real{height:100%;border-radius:999px;background:linear-gradient(90deg,#16a34a,#22c55e)}.progress-real.yellow{background:linear-gradient(90deg,#d97706,#f59e0b)}.progress-real.red{background:linear-gradient(90deg,#dc2626,#ef4444)}.chart{height:300px;background:linear-gradient(180deg,#f8fafc,#ffffff)}.chart canvas{height:240px}.chartTextStrong{font-size:14px;color:#111827;font-weight:900;line-height:1.35}.mini-note{margin-top:8px;font-size:12px;color:#64748b;font-weight:800;line-height:1.35}@media(max-width:420px){.insight-main{font-size:29px}.metric-grid{grid-template-columns:1fr}.chart{height:285px}.chart canvas{height:225px}}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid #e5e7eb;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.bottom button{border:1px solid #d1d5db;background:white;color:#2563eb;border-radius:999px;padding:14px 8px;font-weight:950}.bottom button.active{background:#111827;color:white}.hidden{display:none!important}
+.checkline{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:11px;border:1px solid #e5e7eb;border-radius:14px;background:#f9fafb}.checkline input{width:auto;margin-top:3px}.checkline b{display:block;font-size:13px}.checkline span{display:block;font-size:12px;color:#6b7280;font-weight:750;line-height:1.35}.modal{position:fixed;inset:0;background:rgba(15,23,42,.56);display:flex;align-items:flex-end;justify-content:center;padding:14px;z-index:80}.modalbox{background:white;border-radius:24px 24px 18px 18px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.24)}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.x{background:#f3f4f6;color:#111827;border:1px solid #e5e7eb;border-radius:999px;width:40px;height:40px;padding:0}
+.mh{font-size:11px;color:#64748b;font-weight:800;margin-top:4px}.smallmv{font-size:20px;line-height:1.1}.metric-grid.clean{grid-template-columns:1fr 1fr}@media(max-width:520px){.metric-grid.clean{grid-template-columns:1fr}}
+.lane{border:1px solid #e5e7eb;border-radius:22px;background:#fff;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.lane-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.lane-title{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#64748b;font-weight:950}.lane-main{font-size:36px;font-weight:980;letter-spacing:-.05em;line-height:1;margin-top:5px}.lane-sub{font-size:13px;color:#64748b;font-weight:850;line-height:1.35;margin-top:7px}.lane-pill{border-radius:999px;padding:10px 12px;font-size:13px;font-weight:950;white-space:nowrap}.lane-pill.green{background:#dcfce7;color:#166534}.lane-pill.yellow{background:#fef3c7;color:#92400e}.lane-pill.red{background:#fee2e2;color:#991b1b}.lanebar{height:18px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:12px 0 10px;position:relative}.lanebar span{display:block;height:100%;width:0}.lanebar span.green{background:#16a34a}.lanebar span.yellow{background:#d97706}.lanebar span.red{background:#dc2626}.thresholds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.threshold{border:1px solid #e5e7eb;border-radius:16px;padding:11px;background:#fafafa}.threshold b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#64748b}.threshold strong{display:block;font-size:18px;margin-top:5px}.threshold.green{background:#f0fdf4;border-color:#bbf7d0}.threshold.yellow{background:#fffbeb;border-color:#fde68a}.threshold.red{background:#fef2f2;border-color:#fecaca}.simple-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.simple-box{border:1px solid #e5e7eb;border-radius:18px;background:#fafafa;padding:13px}.simple-box .label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:950;margin:0}.simple-box .num{font-size:22px;font-weight:950;margin-top:6px}.simple-box.green{background:#f0fdf4;border-color:#bbf7d0}.simple-box.orange{background:#fff7ed;border-color:#fed7aa}.simple-box.red{background:#fef2f2;border-color:#fecaca}.simple-box.yellow{background:#fffbeb;border-color:#fde68a}.one-line{font-size:13px;font-weight:850;color:#475569;line-height:1.4;margin-top:10px}@media(max-width:640px){.thresholds,.simple-grid{grid-template-columns:1fr}}
+
+.bank-card{border-color:#bfdbfe;background:linear-gradient(180deg,#fff,#f8fafc)}.bank-filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bank-filter-grid.three{grid-template-columns:1fr 1fr 1fr}.bank-summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}.bank-total{border:1px solid #e5e7eb;border-radius:18px;background:#fff;padding:12px}.bank-total .bt-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;font-weight:950}.bank-total .bt-num{font-size:22px;font-weight:950;margin-top:6px}.bank-total.orange{background:#fff7ed;border-color:#fed7aa}.bank-total.orange .bt-num{color:#c2410c}.bank-total.red{background:#fff1f2;border-color:#fecaca}.bank-total.red .bt-num{color:#dc2626}.bank-total.green{background:#f0fdf4;border-color:#bbf7d0}.bank-total.green .bt-num{color:#16a34a}.bank-table{width:100%;border-collapse:separate;border-spacing:0 8px}.bank-table th{font-size:11px;text-align:left;text-transform:uppercase;letter-spacing:.08em;color:#64748b;padding:0 8px}.bank-table td{background:#fff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;padding:10px 8px;font-size:13px;font-weight:800;vertical-align:top}.bank-table td:first-child{border-left:1px solid #e5e7eb;border-radius:14px 0 0 14px}.bank-table td:last-child{border-right:1px solid #e5e7eb;border-radius:0 14px 14px 0;text-align:right;font-weight:950;white-space:nowrap}.bank-table tr.credit td{background:#fff1f2;border-color:#fecaca}.bank-table tr.immediate td{background:#fff7ed;border-color:#fed7aa}.bank-section-title{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:950;color:#334155}.bank-empty{border:1px dashed #cbd5e1;border-radius:16px;padding:12px;background:#fafafa;color:#64748b;font-weight:800}@media(max-width:640px){.bank-filter-grid,.bank-filter-grid.three,.bank-summary-grid{grid-template-columns:1fr}.bank-table th:nth-child(3),.bank-table td:nth-child(3){display:none}}
+
+</style><meta name="g12-build" content="v5.8-2026-06-10-bank-filters-dal-al">
+</head><body>
+<div class="wrap">
+<div class="header"><h1>G12 Money</h1><div class="sub">v5.8 · filtri banca dal/al</div><div class="monthbar"><button onclick="shiftMonth(-1)">←</button><div class="m" id="monthTitle">—</div><button onclick="shiftMonth(1)">→</button></div>
+<div class="grid">
+<div class="box click" onclick="toggleBalance()"><div class="k">Entrate mese</div><div class="v" id="topIncome">••••</div></div><div class="box"><div class="k">Già usato/impegnato</div><div class="v" id="topFixed">—</div></div>
+<div class="box budget-box"><div class="k">Budget stanziato</div><div class="v" id="topBudget">—</div></div><div class="box immediate-box click" onclick="toggleVariableMenu(event)"><div class="k">Variabili mese ▾</div><div class="v" id="topImmediate">—</div></div>
+<div class="box budget-box"><div class="k">Residuo mese</div><div class="v" id="topRemain">—</div></div><div class="box click" onclick="toggleBalance()"><div class="k">Saldo conto nascosto</div><div class="v" id="topBalance">••••</div></div>
+<div class="big"><span id="statusPill" class="status yellow">Rischio</span><div class="big-title">Oggi puoi spendere</div><div class="big-value" id="dailyLeft">—</div><div class="bar"><span id="barFill"></span></div><div class="small2" id="bigNote" style="margin-top:8px">—</div></div>
+</div><div id="recentVariableMenu" class="recent-menu hidden">—</div></div>
+<div class="pills"><button class="pill active" id="pillReport" onclick="showSection('report')">Report</button><button class="pill" id="pillInsert" onclick="showSection('insert')">Inserisci</button><button class="pill" id="pillBudget" onclick="showSection('budget')">Budget</button><button class="pill" id="pillBackup" onclick="showSection('backup')">Backup</button></div>
+<section id="section-report" class="section active"><div id="andamentoFrame">—</div><div class="card bank-card"><h2>Controllo spese stile banca</h2><div class="note" style="margin-bottom:10px">Imposta un intervallo dal/al e verifica separatamente bancomat/conto immediato e carta di credito. Il totale è riconciliabile con il dettaglio movimento per movimento.</div><div class="bank-filter-grid three"><div><label>Dal</label><input id="bankFrom" type="date" onchange="saveBankFilters();render()"></div><div><label>Al</label><input id="bankTo" type="date" onchange="saveBankFilters();render()"></div><div><label>Carta credito filtrata per</label><select id="bankCreditMode" onchange="saveBankFilters();render()"><option value="purchase">Data spesa</option><option value="accounting">Data contabile / addebito</option></select></div></div><div class="btnrow"><button class="secondary" onclick="setBankThisMonth()">Dal 1° del mese a oggi</button><button class="secondary" onclick="setBankActiveMonth()">Tutto il mese selezionato</button></div><div id="bankReport">—</div></div><div class="card"><h2>Movimenti che scalano il budget</h2><div class="note" style="margin-bottom:10px">Fonte unica del budget: il totale di questa lista è il “già usato/impegnato”. Se una voce non è qui, non scala il mese selezionato.</div><div id="reconcileList">—</div></div><div class="card"><h2>Fuori dal mese selezionato</h2><div class="note" style="margin-bottom:10px">Movimenti registrati ma non attribuiti al budget di questo mese.</div><div id="outsideList">—</div></div><div class="hidden"><canvas id="trendChart"></canvas><div id="chartText"></div><div id="monthFrame"></div></div></section>
+<section id="section-insert" class="section"><div class="card"><h2>Nuova uscita</h2><div class="row"><div><label>Data spesa</label><input id="expDate" type="date"></div><div><label>Importo €</label><input id="expAmount" type="number" step="0.01"></div></div><div class="row" style="margin-top:10px"><div><label>Argomento</label><select id="expCategory"></select></div><div><label>Pagamento</label><select id="expMethod"><option value="immediato">Bancomat / conto immediato</option><option value="fineco_credit">Carta di credito</option></select></div></div><div style="margin-top:10px"><label>Descrizione</label><input id="expDesc"></div><div class="note" id="expPreview" style="margin-top:12px">—</div><div class="btnrow"><button onclick="saveExpense()">Salva uscita</button><button class="secondary" onclick="resetExpenseForm()">Pulisci</button></div></div></section>
+<section id="section-budget" class="section"><div class="card"><h2>Impostazioni budget</h2><div class="note" style="margin-bottom:12px">Privacy: entrate mensili e saldo conto sono nascosti nel report e nei campi impostazioni. Tocca “Entrate mese” o “Saldo conto nascosto” e inserisci la password per visualizzarli.</div><div class="row"><div><label>Entrate mese €</label><input id="setIncome" type="password" inputmode="decimal" autocomplete="off"></div><div><label>Budget variabile €</label><input id="setBudget" type="number" step="0.01"></div></div><div class="row" style="margin-top:10px"><div><label>Saldo conto iniziale €</label><input id="setBalanceStart" type="password" inputmode="decimal" autocomplete="off"></div><div><label>Password saldo</label><input id="setBalancePassword" type="text" autocomplete="off" placeholder="es. G12"><button class="secondary mini" style="margin-top:8px" onclick="resetPrivacyPassword()">Reset password a G12</button></div></div><div class="row" style="margin-top:10px"><div><label>Data saldo iniziale</label><input id="setBalanceStartDate" type="date"></div><div><label>Primo stipendio futuro</label><input id="setFirstFutureSalaryDate" type="date"></div></div><div class="row" style="margin-top:10px"><div><label>Data simulata test (opzionale)</label><input id="setTestDate" type="text" inputmode="numeric" placeholder="vuoto = data reale · es. 2026-06-10"><div class="btnrow" style="margin-top:8px"><button class="secondary" onclick="clearTestDate()">Usa data reale</button><button class="secondary" onclick="setTodayAsTestDate()">Imposta oggi</button></div><div class="note" id="testDateStatus" style="margin-top:8px">Vuoto = l’app usa automaticamente la data reale.</div></div><div><label>Nota</label><div class="note">La data simulata è solo per testare scenari come il 10 giugno. Ora il campo è testo, quindi può restare vuoto anche su iPhone: se è vuoto, non esiste alcuna data test attiva.</div></div></div><div class="btnrow"><button onclick="saveSettings()">Salva impostazioni</button><button class="secondary" onclick="resetSettingsView()">Ricarica campi</button></div></div><div class="card"><h2>Stipendi / entrate reali</h2><div class="note" style="margin-bottom:12px">Qui inserisci lo stipendio quando viene accreditato davvero. Il saldo nascosto usa queste entrate reali, non una cifra teorica.</div><div class="row3"><div><label>Data accredito</label><input id="incDate" type="date"></div><div><label>Importo €</label><input id="incAmount" type="password" inputmode="decimal" autocomplete="off"></div><div><label>Descrizione</label><input id="incDesc" placeholder="Stipendio giugno"></div></div><div class="btnrow"><button onclick="saveIncome()">Salva entrata</button><button class="secondary" onclick="resetIncomeForm()">Pulisci</button></div><div id="incomeList" style="margin-top:12px"></div></div><div class="card"><h2>Spese fisse</h2><div class="row"><div><label>Nome</label><input id="fixName"></div><div><label>Importo €</label><input id="fixAmount" type="number" step="0.01"></div></div><div class="row3" style="margin-top:10px"><div><label>Data inizio</label><input id="fixStartDate" type="date"></div><div><label>Frequenza</label><select id="fixFrequency"><option value="monthly">Mensile</option><option value="bimonthly">Bimestrale</option><option value="quarterly">Trimestrale</option><option value="semiannual">Semestrale</option><option value="annual">Annuale</option></select></div><div><label>Fino al giorno</label><input id="fixEndDate" type="date"></div></div><div class="row" style="margin-top:10px"><div><label>Argomento</label><select id="fixCategory"></select></div><div><label>Pagamento</label><select id="fixMethod"><option value="immediato">Bancomat / conto immediato</option><option value="fineco_credit">Carta di credito</option></select></div></div><label class="checkline"><input id="fixSpreadMonthly" type="checkbox"><div><b>Accantona mensilmente nel budget</b><span>Per bimestrali/trimestrali/semestrali/annuali: il budget vede una quota mensile, il movimento bancario resta alla data reale.</span></div></label><div class="btnrow"><button onclick="saveFixed()">Salva spesa fissa</button><button class="secondary" onclick="resetFixedForm()">Pulisci</button></div><div id="fixedList" style="margin-top:12px"></div></div></section>
+<section id="section-backup" class="section"><div class="card"><h2>Backup</h2><div class="btnrow"><button onclick="exportBackup()">Esporta backup JSON</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importa file JSON</button></div><input id="importFile" type="file" accept=".json,application/json,text/plain,*/*" class="hidden" onchange="importBackup(event)"><div style="margin-top:10px"><label>Import manuale</label><textarea id="manualJson"></textarea></div><div class="btnrow"><button onclick="importManual()">Importa testo</button><button class="secondary" onclick="manualJson.value=''">Pulisci</button></div></div><div class="card"><h2>Regola blindata</h2><div class="note mono">MODELLO G12 BUDGET - POCKET STYLE:
+
+SPENDIBILE REALE =
+budget mensile
+- impegni bloccati
+- variabili immediate
+
+IMPEGNI BLOCCATI =
+spese fisse + carta credito di competenza
+
+CARTA CREDITO:
+scala il budget subito
+scala il saldo conto solo il giorno 10
+
+SEMAFORO:
+verde = dentro budget
+giallo = rischio
+rosso = fuori budget</div></div></section>
+</div>
+<div class="bottom"><button id="navReport" class="active" onclick="showSection('report')">Report</button><button id="navInsert" onclick="showSection('insert')">+ Uscita</button><button id="navBudget" onclick="showSection('budget')">Budget</button></div>
+
+<div id="editExpenseModal" class="modal hidden">
+  <div class="modalbox">
+    <div class="modalhead">
+      <h2 style="margin:0">Modifica uscita</h2>
+      <button class="x" onclick="closeExpenseEdit()">×</button>
+    </div>
+    <input id="editExpId" type="hidden">
+    <div class="row">
+      <div><label>Data spesa</label><input id="editExpDate" type="date"></div>
+      <div><label>Importo €</label><input id="editExpAmount" type="number" step="0.01"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div><label>Argomento</label><select id="editExpCategory"></select></div>
+      <div><label>Pagamento</label><select id="editExpMethod"><option value="immediato">Bancomat / conto immediato</option><option value="fineco_credit">Carta di credito</option></select></div>
+    </div>
+    <div style="margin-top:10px"><label>Descrizione</label><input id="editExpDesc"></div>
+    <div class="note" id="editExpPreview" style="margin-top:12px">—</div>
+    <div class="btnrow">
+      <button onclick="updateExpense()">Aggiorna uscita</button>
+      <button class="danger" onclick="deleteExpense()">Cancella uscita</button>
+    </div>
+  </div>
+</div>
+
+<div id="editFixedModal" class="modal hidden">
+  <div class="modalbox">
+    <div class="modalhead">
+      <h2 style="margin:0">Modifica spesa fissa</h2>
+      <button class="x" onclick="closeFixedEdit()">×</button>
+    </div>
+    <input id="editFixId" type="hidden">
+    <div class="row">
+      <div><label>Nome</label><input id="editFixName"></div>
+      <div><label>Importo €</label><input id="editFixAmount" type="number" step="0.01"></div>
+    </div>
+    <div class="row3" style="margin-top:10px">
+      <div><label>Data inizio</label><input id="editFixStartDate" type="date"></div>
+      <div><label>Frequenza</label><select id="editFixFrequency"><option value="monthly">Mensile</option><option value="bimonthly">Bimestrale</option><option value="quarterly">Trimestrale</option><option value="semiannual">Semestrale</option><option value="annual">Annuale</option></select></div>
+      <div><label>Fino al giorno</label><input id="editFixEndDate" type="date"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div><label>Argomento</label><select id="editFixCategory"></select></div>
+      <div><label>Pagamento</label><select id="editFixMethod"><option value="immediato">Bancomat / conto immediato</option><option value="fineco_credit">Carta di credito</option></select></div>
+    </div>
+    <label class="checkline"><input id="editFixSpreadMonthly" type="checkbox"><div><b>Accantona mensilmente nel budget</b><span>La dashboard spalma la spesa sul budget mensile, ma il report banca mantiene la scadenza reale.</span></div></label>
+    <div class="btnrow">
+      <button onclick="updateFixed()">Aggiorna fissa</button>
+      <button class="danger" onclick="deleteFixed()">Cancella fissa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY='g12_money_mese_solare_v1';
+const euro=n=>Number(n||0).toLocaleString('it-IT',{style:'currency',currency:'EUR'}),pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,it=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`,parseISO=s=>{let a=String(s).slice(0,10).split('-').map(Number);return new Date(a[0],a[1]-1,a[2]||1)},monthName=d=>d.toLocaleDateString('it-IT',{month:'long',year:'numeric'}),esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+const CATS=['Abbigliamento','Alimentari','Auto / carburante','Casa','Bollette / utenze','Bar / ristoranti','Salute','Trasporti','Abbonamenti','Tecnologia / app','Extra impulsivi','Altro'];
+function defaultState(){return{settings:{income:3100,budget:1315,balanceStart:3600,balanceStartDate:'2026-05-28',firstFutureSalaryDate:'2026-06-23',testDate:'',balancePassword:'G12'},activeMonth:iso(new Date()).slice(0,7),expenses:[],fixed:[],incomes:[],ui:{balanceUnlocked:false,lastSeenDate:'',bankFrom:'',bankTo:'',bankCreditMode:'purchase'}}}
+function num(v){if(v==null||v==='')return 0;if(typeof v==='number')return v;let s=String(v).trim().replace(/€/g,'').replace(/\s/g,'');if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',', '.');else if(s.includes(','))s=s.replace(',', '.');return Number(s)||0}
+function boolish(v,d=true){if(v==null||v==='')return d;if(typeof v==='boolean')return v;return String(v).toLowerCase()==='true'}function normMethod(v){let s=String(v||'').toLowerCase();return(s.includes('carta')||s.includes('credit')||s.includes('fineco'))?'fineco_credit':'immediato'}
+function normExpense(e){let method=normMethod(e.method||e.metodo||e.payment||e.card||e.pagamento);let acc=e.accountingDate||e.dataContabile||e.data_contabile||e.addebito||e.dataAddebito||e.accountDate||'';let bm=e.budgetMonth||e.meseBudget||e.mese_budget||e.accountingMonth||e.meseContabile||e.mese_contabile||'';return{id:String(e.id||Date.now()+Math.random()),date:e.date||e.data||e.data_spesa||e.purchaseDate||e.dataAcquisto||iso(new Date()),amount:num(e.amount??e.importo??e.somma??e.value??0),category:e.category||e.categoria||e.argomento||'Altro',method,desc:e.desc||e.descrizione||e.note||'',necessary:boolish(e.necessary??e.necessaria,true),planned:boolish(e.planned??e.prevista,true),accountingDate:acc?String(acc).slice(0,10):'',budgetMonth:bm?String(bm).slice(0,7):''}}
+function normFixed(f){return{id:String(f.id||Date.now()+Math.random()),name:f.name||f.nome||'Spesa fissa',amount:num(f.amount??f.importo??f.somma??0),startDate:f.startDate||f.date||f.data||f.decorrenza||iso(new Date()),endDate:f.endDate||f.finoAlGiorno||'',frequency:f.frequency||f.frequenza||'monthly',category:f.category||f.categoria||'Bollette / utenze',method:normMethod(f.method||f.metodo||f.payment||f.card),active:boolish(f.active,true),spreadMonthly:boolish(f.spreadMonthly??f.accantonaMensilmente??f.spalmaMensile??f.monthlyAccrual,false)}}
+function normIncome(i){return{id:String(i.id||Date.now()+Math.random()),date:i.date||i.data||i.accredito||iso(new Date()),amount:num(i.amount??i.importo??i.somma??0),desc:i.desc||i.descrizione||'Stipendio'}}
+function normalize(raw){raw=raw||{};let s=raw.settings||{},o=defaultState();o.settings.income=num(s.income??raw.actualCycleSalary??raw.monthlySalary??3100);o.settings.budget=num(s.budget??raw.cycleBudget??1315);o.settings.balanceStart=num(s.balanceStart??s.reserveStart??raw.reserveTotal??3600);o.settings.balanceStartDate=String(s.balanceStartDate??raw.balanceStartDate??'2026-05-28');o.settings.firstFutureSalaryDate=String(s.firstFutureSalaryDate??raw.firstFutureSalaryDate??'2026-06-23');o.settings.testDate=String(s.testDate??raw.testDate??'');o.settings.balancePassword=String(s.balancePassword??s.reservePassword??raw.reservePassword??'G12');o.activeMonth=raw.activeMonth||iso(new Date()).slice(0,7);let importedExpenses=[...(raw.expenses||[]),...(raw.spese||[]),...(raw.transactions||[]),...(raw.movimenti||[]),...(raw.uscite||[]),...(raw.creditExpenses||[]),...(raw.cardExpenses||[]),...(raw.cartaCredito||[])];let byMonth=raw.creditByMonth||raw.cartaPerMese||raw.cartaMese||raw.monthlyCredit||raw.creditMonth||{};if(byMonth&&typeof byMonth==='object'&&!Array.isArray(byMonth)){Object.entries(byMonth).forEach(([k,v])=>{let val=num(v);if(val>0)importedExpenses.push({date:k+'-10',amount:val,category:'Carta credito importata',method:'fineco_credit',desc:'Carta importata da backup legacy',budgetMonth:k,accountingDate:k+'-10'});});}o.expenses=importedExpenses.map(normExpense).filter(x=>x.amount>0);o.fixed=(raw.fixed||raw.fixedRecurring||raw.speseFisse||raw.ricorrenti||[]).map(normFixed).filter(x=>x.amount>0);o.incomes=(raw.incomes||raw.entrateReali||raw.stipendi||[]).map(normIncome).filter(x=>x.amount>0);o.ui={balanceUnlocked:false,lastSeenDate:'',bankFrom:'',bankTo:'',bankCreditMode:'purchase',...(raw.ui||{})};return o}
+let state=normalize(JSON.parse(localStorage.getItem(KEY)||'null'));function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function applyG12KnownFixes(){
+  let changed=false;
+  (state.fixed||[]).forEach(f=>{
+    const name=String(f.name||'').toLowerCase();
+    if((name.includes('apple watch')||name.includes('appel watch')) && Math.round(Number(f.amount||0))===80){
+      // Finanziaria: rata reale il 5 del mese, ultima rata 05/07/2026.
+      // Non è una spesa carta Fineco da spostare al 10 del mese successivo.
+      if(f.method!=='immediato'){f.method='immediato';changed=true;}
+      if(f.frequency!=='monthly'){f.frequency='monthly';changed=true;}
+      if(f.endDate!=='2026-07-05'){f.endDate='2026-07-05';changed=true;}
+      if(!f.startDate||f.startDate.slice(8,10)!=='05'){f.startDate='2025-07-05';changed=true;}
+      if(f.category!=='Tecnologia / app'){f.category='Tecnologia / app';changed=true;}
+    }
+  });
+  const hasApcoa=(state.fixed||[]).some(f=>String(f.name||'').toLowerCase().includes('apcoa')||String(f.name||'').toLowerCase().includes('parcheggio'));
+  if(!hasApcoa){
+    state.fixed.unshift({
+      id:'apcoa-parcheggio-2026',
+      name:'APCOA parcheggio',
+      amount:156,
+      startDate:'2026-06-01',
+      endDate:'',
+      frequency:'monthly',
+      category:'Trasporti',
+      method:'immediato',
+      active:true,
+      spreadMonthly:false
+    });
+    changed=true;
+  }
+  if(changed)persist();
+}
+applyG12KnownFixes();
+function calendarToday(){return new Date()}
+function syncCalendarDate(forceRender=false){
+  if(state.settings && state.settings.testDate) return;
+  const todayIso=iso(calendarToday()), monthKey=todayIso.slice(0,7);
+  if(!state.ui) state.ui={balanceUnlocked:false,lastSeenDate:''};
+  if(state.ui.lastSeenDate!==todayIso){
+    state.activeMonth=monthKey;
+    state.ui.lastSeenDate=todayIso;
+    persist();
+    if(forceRender) render();
+  }else if(forceRender){
+    render();
+  }
+}
+function scheduleCalendarRefresh(){
+  const now=calendarToday();
+  const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,3);
+  const delay=Math.max(1000,next-now);
+  clearTimeout(window.__g12CalendarTimer);
+  window.__g12CalendarTimer=setTimeout(()=>{syncCalendarDate(true);scheduleCalendarRefresh()},delay);
+}
+
+function fillCats(){['expCategory','fixCategory','editExpCategory','editFixCategory'].forEach(id=>{let e=document.getElementById(id),v=e.value;e.innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');if(v)e.value=v})}
+function appToday(){return state.settings.testDate?parseISO(state.settings.testDate):new Date()}function daysInMonthDate(d){return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()}function clampDate(d,min,max){return d<min?min:(d>max?max:d)}function range(k=state.activeMonth){let[y,m]=k.split('-').map(Number),start=new Date(y,m-1,1),end=new Date(y,m,1),last=new Date(y,m,0);return{start,end,last,days:last.getDate(),key:k}}function sameMonth(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)}function addMonths(d,n){return new Date(d.getFullYear(),d.getMonth()+n,d.getDate())}
+function freqMonths(f){return{monthly:1,bimonthly:2,quarterly:3,semiannual:6,annual:12}[f]||1}function freqLabel(f){return{monthly:'Mensile',bimonthly:'Bimestrale',quarterly:'Trimestrale',semiannual:'Semestrale',annual:'Annuale'}[f]||'Mensile'}
+function creditDate(e){if(e.accountingDate)return parseISO(e.accountingDate);let d=parseISO(e.date);return new Date(d.getFullYear(),d.getMonth()+1,10)}function creditMonthKey(e){if(e.budgetMonth)return e.budgetMonth;if(e.accountingDate)return sameMonth(parseISO(e.accountingDate));let d=parseISO(e.date),m=new Date(d.getFullYear(),d.getMonth()+1,1);return sameMonth(m)}function accDate(e){return e.method==='fineco_credit'?creditDate(e):parseISO(e.date)}
+function expenseInMonth(e,k=state.activeMonth){return e.method==='fineco_credit'?creditMonthKey(e)===k:sameMonth(parseISO(e.date))===k}
+function fixedEnd(f){if(!f.endDate)return null;return parseISO(f.endDate)}
+function monthlyOccurrenceFromStart(first,i,step){
+  const base=new Date(first.getFullYear(),first.getMonth()+i*step,1);
+  const day=Math.min(first.getDate(),daysInMonthDate(base));
+  return new Date(base.getFullYear(),base.getMonth(),day);
+}
+function fixedPaymentOcc(f,k=state.activeMonth){
+  if(f.active===false)return[];
+  let res=[],step=freqMonths(f.frequency),first=parseISO(f.startDate),end=fixedEnd(f),rk=range(k);
+  for(let i=0;i<240;i++){
+    let occ=monthlyOccurrenceFromStart(first,i,step);
+    if(end&&occ>end)break;
+    let accounting=f.method==='fineco_credit'?new Date(occ.getFullYear(),occ.getMonth()+1,10):occ;
+    if(sameMonth(accounting)===k)res.push({sourceId:f.id,name:f.name,amount:f.amount,category:f.category,method:f.method,occurrenceDate:iso(occ),accountingDate:accounting,frequency:f.frequency,monthLabel:monthName(occ),budgetVirtual:false});
+    if(accounting>rk.end&&occ>rk.end)break;
+  }
+  return res
+}
+function fixedOcc(f,k=state.activeMonth){
+  if(f.active===false)return[];
+  let step=freqMonths(f.frequency);
+  if(!f.spreadMonthly||step<=1)return fixedPaymentOcc(f,k);
+  let first=parseISO(f.startDate),end=fixedEnd(f),rk=range(k);
+  let day=Math.min(first.getDate(),daysInMonthDate(rk.start));
+  let occ=new Date(rk.start.getFullYear(),rk.start.getMonth(),day);
+  if(occ<first)return[];
+  if(end&&occ>end)return[];
+  let quota=Number(f.amount||0)/step;
+  return [{sourceId:f.id,name:(f.name||'Spesa fissa')+' · quota mensile',amount:quota,realAmount:f.amount,category:f.category,method:'immediato',occurrenceDate:iso(occ),accountingDate:occ,frequency:'monthly',monthLabel:monthName(occ),budgetVirtual:true,realFrequency:f.frequency}];
+}
+function incomeInMonth(i,k=state.activeMonth){return sameMonth(parseISO(i.date))===k}
+function incomeUntil(today=new Date()){let st=parseISO(state.settings.balanceStartDate);return state.incomes.filter(i=>parseISO(i.date)>=st&&parseISO(i.date)<=today).reduce((s,i)=>s+i.amount,0)}
+function monthIncome(k=state.activeMonth){return state.incomes.filter(i=>incomeInMonth(i,k)).reduce((s,i)=>s+i.amount,0)}
+function balance(){let today=appToday(),st=parseISO(state.settings.balanceStartDate),exp=state.expenses.filter(e=>accDate(e)>=st&&accDate(e)<=today).reduce((s,e)=>s+e.amount,0),fx=0;state.fixed.forEach(f=>{for(let y=st.getFullYear();y<=today.getFullYear()+1;y++)for(let m=1;m<=12;m++)fixedPaymentOcc(f,`${y}-${pad(m)}`).forEach(o=>{if(o.accountingDate>=st&&o.accountingDate<=today)fx+=o.amount})});return Number(state.settings.balanceStart||3600)+incomeUntil(today)-exp-fx}
+function budgetDay(e){let d=e.method==='fineco_credit'?creditDate(e):parseISO(e.date);return d}
+function data(){let r=range(),realToday=appToday(),isFuture=realToday<r.start,isPast=realToday>r.last,today=clampDate(realToday,r.start,r.last),days=r.days,elapsed=isFuture?0:(isPast?days:today.getDate()),daysLeft=isFuture?days:Math.max(1,days-elapsed+1);
+let allVars=state.expenses.filter(e=>expenseInMonth(e));
+let vars=allVars.filter(e=>isPast || (!isFuture && accDate(e)<=realToday));
+let allFo=state.fixed.flatMap(f=>fixedOcc(f));
+let fo=allFo.filter(o=>isPast || (!isFuture && o.accountingDate<=realToday));
+
+// Totali per metodo di pagamento già contabilizzati sul conto fino alla data reale/simulata
+let imm=vars.filter(e=>e.method!=='fineco_credit').reduce((s,e)=>s+Number(e.amount||0),0);
+let cred=vars.filter(e=>e.method==='fineco_credit').reduce((s,e)=>s+Number(e.amount||0),0);
+let fixed=fo.reduce((s,e)=>s+Number(e.amount||0),0);
+let fixedCredit=fo.filter(e=>e.method==='fineco_credit').reduce((s,e)=>s+Number(e.amount||0),0);
+let fixedImmediate=fo.filter(e=>e.method!=='fineco_credit').reduce((s,e)=>s+Number(e.amount||0),0);
+
+// Totali di competenza budget del mese selezionato: questi scalano SEMPRE il budget mensile.
+let budgetGross=Number(state.settings.budget||0);
+let variableImmediateMonth=allVars.filter(e=>e.method!=='fineco_credit').reduce((s,e)=>s+Number(e.amount||0),0);
+let variableCreditMonth=allVars.filter(e=>e.method==='fineco_credit').reduce((s,e)=>s+Number(e.amount||0),0);
+let fixedScheduledMonth=allFo.reduce((s,e)=>s+Number(e.amount||0),0);
+let fixedCreditScheduledMonth=allFo.filter(e=>e.method==='fineco_credit').reduce((s,e)=>s+Number(e.amount||0),0);
+let fixedImmediateScheduledMonth=allFo.filter(e=>e.method!=='fineco_credit').reduce((s,e)=>s+Number(e.amount||0),0);
+let variableTotalMonth=variableImmediateMonth+variableCreditMonth;
+let cardScheduledMonth=variableCreditMonth+fixedCreditScheduledMonth;
+let immediateScheduledMonth=variableImmediateMonth+fixedImmediateScheduledMonth;
+let lockedCommitments=fixedScheduledMonth+variableCreditMonth; // fisse + carta credito: soldi già bloccati sul budget, anche se il saldo scala il 10
+let committed=fixedScheduledMonth+variableTotalMonth;
+let rem=budgetGross-committed;
+
+let baseDaily=budgetGross/Math.max(1,days);
+let freeBudgetStart=budgetGross-lockedCommitments;
+let baseVariableDaily=freeBudgetStart/Math.max(1,days);
+let dynamicDaily=rem/Math.max(1,daysLeft),expected=baseVariableDaily*elapsed,margin=expected-committed;
+
+// Binario giornaliero reale: fisse e carta credito sono già bloccate; il binario misura solo le variabili immediate.
+let todayIso=iso(today);
+let variableImmediateToDate=allVars.filter(e=>e.method!=='fineco_credit' && parseISO(e.date)<=realToday).reduce((s,e)=>s+Number(e.amount||0),0);
+let todayImmediateSpent=(!isFuture && !isPast)?allVars.filter(e=>e.method!=='fineco_credit' && e.date===todayIso).reduce((s,e)=>s+Number(e.amount||0),0):0;
+let priorImmediateSpent=Math.max(0,variableImmediateToDate-todayImmediateSpent);
+let elapsedBeforeToday=isFuture?0:(isPast?days:Math.max(0,elapsed-1));
+let theoreticalBeforeToday=baseVariableDaily*elapsedBeforeToday;
+let carriedCredit=Math.max(0,theoreticalBeforeToday-priorImmediateSpent);
+let carriedDebt=Math.max(0,priorImmediateSpent-theoreticalBeforeToday);
+let todayAllowanceGross=baseVariableDaily+carriedCredit-carriedDebt;
+// v5.3: il binario giornaliero parte dal residuo netto già dopo fisse e carta credito,
+// poi lo distribuisce sui giorni rimasti. Non deve azzerare oggi per debiti/crediti cumulati:
+// eventuali spese precedenti sono già dentro il residuo mensile. Si sottrae solo quanto speso oggi.
+let cardBurdenTotal=cardScheduledMonth;
+let netResidueAfterCard=rem;
+let cardBurdenDaily=daysLeft>0?cardBurdenTotal/daysLeft:cardBurdenTotal;
+let correctedDailyAfterCard=daysLeft>0?netResidueAfterCard/daysLeft:netResidueAfterCard;
+let todayRoom=Math.min(Math.max(0,netResidueAfterCard),Math.max(0,correctedDailyAfterCard-todayImmediateSpent));
+let daysAfterToday=isFuture?days:(isPast?0:Math.max(0,days-elapsed));
+let tomorrowDaily=daysAfterToday>0?Math.max(0,netResidueAfterCard-Math.max(0,todayRoom))/daysAfterToday:Math.max(0,netResidueAfterCard);
+let todayPlusTomorrowDaily=daysAfterToday>0?(netResidueAfterCard-Math.max(0,todayRoom))/daysAfterToday:Math.max(0,netResidueAfterCard-todayRoom);
+
+// v5.1: doppio binario pulito.
+// 1) Binario budget: residuo mese / giorni mancanti, meno quanto già speso oggi.
+// 2) Binario accumulo: non usa debiti storici, perché il passato è già assorbito nel residuo mese.
+//    Mostra solo quanto credito puoi creare da oggi se non consumi la quota disponibile.
+let dailyQuotaFromToday=correctedDailyAfterCard;
+let dailyQuotaUsableToday=todayRoom;
+let accumulationEarned=0;
+let accumulationDebt=0;
+let accumulationIfNoMoreToday=Math.max(0,dailyQuotaUsableToday);
+let accumulationTomorrow=accumulationIfNoMoreToday;
+let cumulativeLaneCredit=0;
+let daily=Array(days).fill(0);
+allVars.forEach(e=>{let bd=budgetDay(e);let day=Math.max(1,Math.min(days,bd.getDate()));daily[day-1]+=Number(e.amount||0)});
+allFo.forEach(o=>{let d=o.accountingDate instanceof Date?o.accountingDate:parseISO(o.accountingDate);let day=Math.max(1,Math.min(days,d.getDate()));daily[day-1]+=Number(o.amount||0)});
+let cumul=[],run=0;for(let i=0;i<days;i++){run+=daily[i];cumul.push(run)}
+let vt=committed;
+// Proiezione corretta: fisse e carta sono impegni una tantum del mese, NON vanno moltiplicate per i giorni.
+let paceDaily=elapsed>0?variableImmediateToDate/elapsed:0;
+let projectionSignificant=elapsed>=5 && variableImmediateToDate>0;
+let projectedImmediateVariable=isFuture?variableImmediateMonth:(isPast?variableImmediateMonth:(projectionSignificant?Math.max(variableImmediateMonth,paceDaily*days):variableImmediateMonth));
+let projection=fixedScheduledMonth+variableCreditMonth+projectedImmediateVariable;
+let forecastMargin=budgetGross-projection,forecastStatus=projection>budgetGross?'red':projection>budgetGross*.9?'yellow':'green';
+// v5.5: stato del Binario 1 basato sulla giornata da oggi in avanti.
+// Il passato è già assorbito nel residuo mese: non deve colorare rosso se il residuo è positivo.
+// Verde = oggi sei sotto quota; arancione = hai consumato almeno l'80% della quota; rosso = quota di oggi superata o residuo negativo.
+let todayUsageRatio=dailyQuotaFromToday>0?todayImmediateSpent/dailyQuotaFromToday:0;
+let lane1Status=rem<0?'red':(todayImmediateSpent>dailyQuotaFromToday?'red':(todayUsageRatio>=0.80?'yellow':'green'));
+// Stato del budget dinamico: verde se il residuo/giorno resta sano; giallo se compresso; rosso se quasi finito o negativo.
+let dynamicRatio=baseVariableDaily>0?dynamicDaily/baseVariableDaily:1;
+let status=rem<0?'red':(dynamicRatio<0.50?'red':(dynamicRatio<0.80?'yellow':'green'));
+let dailyPressure=baseDaily>0?(committed/Math.max(1,elapsed))/baseDaily:0;
+let pend=state.expenses.filter(e=>e.method==='fineco_credit'&&creditDate(e)>appToday()).reduce((s,e)=>s+Number(e.amount||0),0);
+let pendingMonth=allVars.filter(e=>e.method==='fineco_credit'&&accDate(e)>realToday).reduce((s,e)=>s+Number(e.amount||0),0)+allFo.filter(o=>o.method==='fineco_credit'&&o.accountingDate>realToday).reduce((s,e)=>s+Number(e.amount||0),0);
+let budgetRows=[
+  ...allFo.map(o=>({kind:'Fissa',label:o.name||'Spesa fissa',amount:Number(o.amount||0),method:o.method,date:o.occurrenceDate,accountingDate:o.accountingDate instanceof Date?iso(o.accountingDate):String(o.accountingDate).slice(0,10),budgetMonth:state.activeMonth,category:o.category||'Spese fisse',source:'fixed',id:o.sourceId||''})),
+  ...allVars.map(e=>({kind:e.method==='fineco_credit'?'Carta credito':'Variabile',label:e.desc||e.category||'Uscita',amount:Number(e.amount||0),method:e.method,date:e.date,accountingDate:iso(accDate(e)),budgetMonth:state.activeMonth,category:e.category||'Altro',source:'expense',id:e.id||''}))
+].filter(x=>x.amount>0).sort((a,b)=>String(a.accountingDate||a.date).localeCompare(String(b.accountingDate||b.date)));
+let allOutside=state.expenses.filter(e=>!expenseInMonth(e)).map(e=>({kind:e.method==='fineco_credit'?'Carta credito':'Variabile',label:e.desc||e.category||'Uscita',amount:Number(e.amount||0),method:e.method,date:e.date,accountingDate:iso(accDate(e)),budgetMonth:e.method==='fineco_credit'?creditMonthKey(e):sameMonth(parseISO(e.date)),category:e.category||'Altro',source:'expense',id:e.id||''}));
+let actualIncome=monthIncome(state.activeMonth),expectedIncome=Number(state.settings.income||0),viewMode=isFuture?'proiezione mese futuro':(isPast?'mese chiuso':'mese corrente');
+return{r,vars,allVars,imm,cred,vt,committed,fo,allFo,budgetRows,allOutside,fixed,fixedCredit,fixedImmediate,fixedScheduledMonth,fixedCreditScheduledMonth,fixedImmediateScheduledMonth,variableImmediateMonth,variableCreditMonth,variableTotalMonth,cardTotal:cardScheduledMonth,cardScheduledMonth,cardBurdenTotal,cardBurdenDaily,netResidueAfterCard,correctedDailyAfterCard,pendingMonth,immediateTotal:immediateScheduledMonth,lockedCommitments,budgetGross,budget:budgetGross,budgetGreen:rem,rem,days,elapsed,daysLeft,daysAfterToday,baseDaily,baseVariableDaily,freeBudgetStart,dynamicDaily,tomorrowDaily,todayPlusTomorrowDaily,expected,margin,daily,cumul,variableImmediateToDate,todayImmediateSpent,priorImmediateSpent,carriedCredit,carriedDebt,todayAllowanceGross,todayRoom,dailyQuotaFromToday,dailyQuotaUsableToday,accumulationEarned,accumulationDebt,accumulationIfNoMoreToday,accumulationTomorrow,cumulativeLaneCredit,paceDaily,projection,projectionSignificant,forecastMargin,forecastStatus,lane1Status,status,dailyPressure,pend,balance:balance(),income:actualIncome,expectedIncome,today,realToday,isFuture,isPast,viewMode}}
+function preview(date,method,target){let d=parseISO(date||iso(new Date())),txt=`<b>Data spesa:</b> ${it(d)}<br>`;if(method==='fineco_credit')txt+=`<b>Mese budget:</b> ${monthName(addMonths(d,1))}<br><b>Scala saldo:</b> ${it(creditDate({date,method}))}<br><span class="tag red">Carta credito: mese dopo</span>`;else txt+=`<b>Mese budget:</b> ${monthName(d)}<br><span class="tag orange">Bancomat / conto immediato</span>`;document.getElementById(target).innerHTML=txt}
+function resetExpenseForm(){expDate.value=iso(new Date());expAmount.value='';expCategory.value='Abbigliamento';expMethod.value='immediato';expDesc.value='';preview(expDate.value,expMethod.value,'expPreview')}function resetFixedForm(){fixName.value='';fixAmount.value='';fixStartDate.value=iso(new Date());fixEndDate.value='';fixFrequency.value='monthly';fixCategory.value='Bollette / utenze';fixMethod.value='immediato'}
+function resetIncomeForm(){incDate.value=iso(appToday());incAmount.value='';incDesc.value='Stipendio'}
+function isValidISODateString(v){v=String(v||'').trim();if(!v)return true;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;let d=parseISO(v);return iso(d)===v}
+function updateTestDateStatus(){if(typeof testDateStatus==='undefined')return;let v=String(setTestDate.value||'').trim();if(!v){testDateStatus.innerHTML='<span class="tag green">Data reale attiva</span> Nessuna data test salvata.';return}testDateStatus.innerHTML=isValidISODateString(v)?'<span class="tag orange">Test attivo dopo salvataggio</span> Userà '+esc(v)+'.':'<span class="tag red">Formato non valido</span> Usa AAAA-MM-GG oppure lascia vuoto.'}
+function resetSettingsView(){setIncome.value=state.settings.income;setBudget.value=state.settings.budget;setBalanceStart.value=state.settings.balanceStart;setBalancePassword.value=state.settings.balancePassword;setBalanceStartDate.value=state.settings.balanceStartDate;setFirstFutureSalaryDate.value=state.settings.firstFutureSalaryDate;setTestDate.value=state.settings.testDate||'';updateTestDateStatus()}
+function clearTestDate(){state.settings.testDate='';setTestDate.value='';state.activeMonth=iso(new Date()).slice(0,7);if(!state.ui)state.ui={balanceUnlocked:false,lastSeenDate:''};state.ui.lastSeenDate=iso(new Date());persist();render();updateTestDateStatus();alert('Data test svuotata. Ora l’app usa la data reale.')}
+function setTodayAsTestDate(){setTestDate.value=iso(new Date());updateTestDateStatus()}
+
+function recentVariablesForMenu(){
+  const inMonth=state.expenses.filter(e=>expenseInMonth(e));
+  const rows=(inMonth.length?inMonth:state.expenses).slice(0,8);
+  return rows;
+}
+function recentVariablesHTML(){
+  const rows=recentVariablesForMenu();
+  let scope=state.expenses.filter(e=>expenseInMonth(e)).length?'mese selezionato':'ultime registrate';
+  let total=rows.reduce((s,e)=>s+Number(e.amount||0),0);
+  let html=`<div class="recent-menu-head"><div><div class="recent-menu-title">Ultime spese variabili · ${esc(scope)}</div><div class="small">Tocca una voce per modificarla o cancellarla. Totale elenco: <b>${euro(total)}</b></div></div><button class="recent-menu-close" onclick="toggleVariableMenu(event,false)">×</button></div>`;
+  if(!rows.length) return html+`<div class="note">Nessuna spesa variabile salvata.</div>`;
+  html+=rows.map(e=>{
+    const cls=e.method==='fineco_credit'?'credit':'immediate';
+    const pay=e.method==='fineco_credit'?'Carta credito':'Immediata';
+    const bm=e.method==='fineco_credit'?monthName(parseISO(creditMonthKey(e)+'-01')):monthName(parseISO(sameMonth(parseISO(e.date))+'-01'));
+    const acc=iso(accDate(e));
+    return `<div class="recent-exp ${cls}" onclick="openExpenseEdit('${esc(e.id)}')"><div class="rh"><div>${esc(e.desc||e.category||'Uscita')}</div><div class="ra">${euro(e.amount)}</div></div><div class="rm">${it(parseISO(e.date))} · ${esc(e.category||'Altro')} · ${pay}<br>Budget: ${bm} · Saldo: ${it(parseISO(acc))}</div></div>`;
+  }).join('');
+  return html;
+}
+function toggleVariableMenu(ev,force){
+  if(ev&&ev.stopPropagation)ev.stopPropagation();
+  const el=document.getElementById('recentVariableMenu');
+  if(!el)return;
+  const open=force===undefined?el.classList.contains('hidden'):!!force;
+  if(open){el.innerHTML=recentVariablesHTML();el.classList.remove('hidden');}
+  else el.classList.add('hidden');
+}
+function showSection(n){['report','insert','budget','backup'].forEach(x=>{document.getElementById('section-'+x).classList.toggle('active',x===n);document.getElementById('pill'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active',x===n)});['report','insert','budget'].forEach(x=>{let el=document.getElementById('nav'+x[0].toUpperCase()+x.slice(1));if(el)el.classList.toggle('active',x===n)});if(n==='insert')resetExpenseForm();if(n==='budget'){resetSettingsView();resetIncomeForm()}render()}
+function shiftMonth(n){state.activeMonth=sameMonth(addMonths(range().start,n));resetBankFiltersForActiveMonth();persist();render()}function toggleBalance(){if(state.ui.balanceUnlocked){state.ui.balanceUnlocked=false;persist();render();return}let p=prompt('Password saldo');if(p===state.settings.balancePassword){state.ui.balanceUnlocked=true;persist();render()}}
+function saveExpense(){let amount=num(expAmount.value);if(!expDate.value||!amount)return alert('Inserisci data e importo.');let row={id:String(Date.now()),date:expDate.value,amount,category:expCategory.value,method:expMethod.value,desc:expDesc.value};state.expenses.unshift(row);state.activeMonth=row.method==='fineco_credit'?creditMonthKey(row):sameMonth(parseISO(row.date));resetBankFiltersForActiveMonth();persist();showSection('report')}function saveFixed(){let amount=num(fixAmount.value);if(!fixStartDate.value||!amount)return alert('Inserisci data e importo.');state.fixed.unshift({id:String(Date.now()),name:fixName.value||'Spesa fissa',amount,startDate:fixStartDate.value,endDate:fixEndDate.value,frequency:fixFrequency.value,category:fixCategory.value,method:fixMethod.value,active:true,spreadMonthly:!!fixSpreadMonthly.checked});persist();render();resetFixedForm()}
+function saveIncome(){let amount=num(incAmount.value);if(!incDate.value||!amount)return alert('Inserisci data accredito e importo.');state.incomes.unshift({id:String(Date.now()),date:incDate.value,amount,desc:incDesc.value||'Stipendio'});persist();resetIncomeForm();render()}
+function deleteIncome(id){if(!confirm('Cancellare questa entrata?'))return;state.incomes=state.incomes.filter(x=>x.id!==id);persist();render()}
+function incomeCard(i,un){return`<div class="list-item"><div class="li-head"><div><div class="li-title">${esc(i.desc||'Entrata')}</div><div class="meta">Data accredito: ${it(parseISO(i.date))}</div><span class="tag green">Entrata reale</span></div><div class="amt">${un?euro(i.amount):'••••'}</div></div><button class="danger" style="margin-top:8px" onclick="deleteIncome('${i.id}')">Cancella</button></div>`}
+function hasMaskChars(v){return /[•●*]/.test(String(v||''))}
+function safeMoneyFromField(el,current,fallback=0){let raw=String(el.value||'').trim();if(!raw||hasMaskChars(raw))return num(current||fallback);let val=num(raw);return val>0?val:num(current||fallback)}
+function safePasswordFromField(el,current){let raw=String(el.value||'').trim();if(!raw||hasMaskChars(raw))return String(current||'G12');return raw}
+function resetPrivacyPassword(){state.settings.balancePassword='G12';if(!state.ui)state.ui={};state.ui.balanceUnlocked=true;persist();resetSettingsView();render();alert('Password privacy reimpostata a G12. Entrate e saldo sono sbloccati in questa sessione.')}
+function saveSettings(){state.settings.income=safeMoneyFromField(setIncome,state.settings.income,3100);state.settings.budget=safeMoneyFromField(setBudget,state.settings.budget,1315);state.settings.balanceStart=safeMoneyFromField(setBalanceStart,state.settings.balanceStart,3600);state.settings.balancePassword=safePasswordFromField(setBalancePassword,state.settings.balancePassword);state.settings.balanceStartDate=setBalanceStartDate.value||'2026-05-28';state.settings.firstFutureSalaryDate=setFirstFutureSalaryDate.value||'2026-06-23';let td=String(setTestDate.value||'').trim();if(td&&!isValidISODateString(td))return alert('Data test non valida. Usa formato AAAA-MM-GG, esempio 2026-06-10, oppure lascia il campo vuoto.');state.settings.testDate=td;if(state.settings.testDate){state.activeMonth=state.settings.testDate.slice(0,7);}else{state.activeMonth=iso(new Date()).slice(0,7);if(!state.ui)state.ui={balanceUnlocked:false,lastSeenDate:''};state.ui.lastSeenDate=iso(new Date());}persist();render();updateTestDateStatus();alert(state.settings.testDate?'Impostazioni salvate con data test attiva: '+state.settings.testDate+'.':'Impostazioni salvate. Privacy stabile: i campi mascherati non sovrascrivono più entrate/saldo/password.')}
+
+function ensureBankFilters(){
+  if(!state.ui)state.ui={balanceUnlocked:false,lastSeenDate:'',bankFrom:'',bankTo:'',bankCreditMode:'purchase'};
+  const r=range(state.activeMonth), today=appToday();
+  if(!state.ui.bankFrom)state.ui.bankFrom=iso(r.start);
+  if(!state.ui.bankTo)state.ui.bankTo=iso(clampDate(today,r.start,r.last));
+  if(!state.ui.bankCreditMode)state.ui.bankCreditMode='purchase';
+}
+function loadBankFilters(){
+  ensureBankFilters();
+  if(typeof bankFrom!=='undefined'){bankFrom.value=state.ui.bankFrom;bankTo.value=state.ui.bankTo;bankCreditMode.value=state.ui.bankCreditMode||'purchase'}
+}
+function saveBankFilters(){
+  if(typeof bankFrom==='undefined')return;
+  if(!state.ui)state.ui={};
+  state.ui.bankFrom=bankFrom.value||iso(range(state.activeMonth).start);
+  state.ui.bankTo=bankTo.value||iso(appToday());
+  state.ui.bankCreditMode=bankCreditMode.value||'purchase';
+  persist();
+}
+function setBankThisMonth(){
+  const r=range(state.activeMonth), today=appToday();
+  state.ui.bankFrom=iso(r.start);
+  state.ui.bankTo=iso(clampDate(today,r.start,r.last));
+  state.ui.bankCreditMode=state.ui.bankCreditMode||'purchase';
+  persist();loadBankFilters();render();
+}
+function setBankActiveMonth(){
+  const r=range(state.activeMonth);
+  state.ui.bankFrom=iso(r.start);
+  state.ui.bankTo=iso(r.last);
+  state.ui.bankCreditMode=state.ui.bankCreditMode||'purchase';
+  persist();loadBankFilters();render();
+}
+function resetBankFiltersForActiveMonth(){
+  if(!state.ui)state.ui={};
+  const r=range(state.activeMonth), today=appToday();
+  state.ui.bankFrom=iso(r.start);
+  state.ui.bankTo=iso(clampDate(today,r.start,r.last));
+  state.ui.bankCreditMode=state.ui.bankCreditMode||'purchase';
+}
+function fixedOccurrencesBetween(from,to){
+  let rows=[];
+  for(let y=from.getFullYear();y<=to.getFullYear();y++){
+    let m0=(y===from.getFullYear()?from.getMonth():0),m1=(y===to.getFullYear()?to.getMonth():11);
+    for(let m=m0;m<=m1;m++){
+      const k=y+'-'+pad(m+1);
+      state.fixed.forEach(f=>fixedPaymentOcc(f,k).forEach(o=>rows.push(o)));
+    }
+  }
+  const seen=new Set();
+  return rows.filter(o=>{let key=[o.sourceId,o.occurrenceDate,iso(o.accountingDate instanceof Date?o.accountingDate:parseISO(o.accountingDate)),o.method].join('|');if(seen.has(key))return false;seen.add(key);return true});
+}
+function bankMovementRows(){
+  ensureBankFilters();
+  const from=parseISO(state.ui.bankFrom),to=parseISO(state.ui.bankTo),creditMode=state.ui.bankCreditMode||'purchase';
+  function inRange(d){return d>=from&&d<=to}
+  let rows=[];
+  state.expenses.forEach(e=>{
+    const spend=parseISO(e.date), acc=accDate(e), isCard=e.method==='fineco_credit';
+    const filterDate=isCard?(creditMode==='accounting'?acc:spend):spend;
+    if(inRange(filterDate))rows.push({type:'variable',kind:isCard?'Carta credito':'Bancomat / conto',label:e.desc||e.category||'Uscita',amount:Number(e.amount||0),method:e.method,category:e.category||'Altro',date:e.date,accountingDate:iso(acc),filterDate:iso(filterDate),budgetMonth:isCard?creditMonthKey(e):sameMonth(spend),id:e.id||''});
+  });
+  fixedOccurrencesBetween(from,to).forEach(o=>{
+    const spend=parseISO(o.occurrenceDate), acc=o.accountingDate instanceof Date?o.accountingDate:parseISO(o.accountingDate), isCard=o.method==='fineco_credit';
+    const filterDate=isCard?(creditMode==='accounting'?acc:spend):acc;
+    if(inRange(filterDate))rows.push({type:'fixed',kind:isCard?'Fissa carta credito':'Fissa bancomat/conto',label:o.name||'Spesa fissa',amount:Number(o.amount||0),method:o.method,category:o.category||'Spese fisse',date:o.occurrenceDate,accountingDate:iso(acc),filterDate:iso(filterDate),budgetMonth:sameMonth(acc),id:o.sourceId||''});
+  });
+  return rows.sort((a,b)=>String(a.filterDate).localeCompare(String(b.filterDate))||String(a.accountingDate).localeCompare(String(b.accountingDate)));
+}
+function bankTable(rows){
+  if(!rows.length)return '<div class="bank-empty">Nessun movimento nell’intervallo selezionato.</div>';
+  let body=rows.map(x=>`<tr class="${x.method==='fineco_credit'?'credit':'immediate'}"><td>${it(parseISO(x.filterDate))}<br><span class="small">${x.method==='fineco_credit'?'spesa '+it(parseISO(x.date))+' · addebito '+it(parseISO(x.accountingDate)):'data movimento '+it(parseISO(x.date))}</span></td><td>${esc(x.label)}<br><span class="small">${esc(x.category)} · ${esc(x.kind)}</span></td><td>${monthName(parseISO(x.budgetMonth+'-01'))}</td><td>${euro(x.amount)}</td></tr>`).join('');
+  return `<table class="bank-table"><thead><tr><th>Data</th><th>Dettaglio</th><th>Mese budget</th><th>Importo</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+function bankReportHTML(){
+  ensureBankFilters();loadBankFilters();
+  const rows=bankMovementRows();
+  const immediate=rows.filter(x=>x.method!=='fineco_credit');
+  const credit=rows.filter(x=>x.method==='fineco_credit');
+  const total=rows.reduce((s,x)=>s+x.amount,0),immTot=immediate.reduce((s,x)=>s+x.amount,0),credTot=credit.reduce((s,x)=>s+x.amount,0);
+  const mode=(state.ui.bankCreditMode||'purchase')==='accounting'?'data contabile/addebito':'data spesa';
+  return `<div class="bank-summary-grid"><div class="bank-total green"><div class="bt-label">Totale intervallo</div><div class="bt-num">${euro(total)}</div></div><div class="bank-total orange"><div class="bt-label">Bancomat / conto</div><div class="bt-num">${euro(immTot)}</div></div><div class="bank-total red"><div class="bt-label">Carta credito</div><div class="bt-num">${euro(credTot)}</div></div></div><div class="small2"><b>Intervallo:</b> ${it(parseISO(state.ui.bankFrom))} → ${it(parseISO(state.ui.bankTo))}. <b>Carta credito filtrata per:</b> ${mode}. Le righe sotto spiegano da dove nasce ogni totale.</div><div class="bank-section-title">Bancomat / conto immediato</div>${bankTable(immediate)}<div class="bank-section-title">Carta di credito</div>${bankTable(credit)}`;
+}
+
+function expCard(e){let isCard=e.method==='fineco_credit';return`<div class="list-item ${isCard?'payment-credit':'payment-immediate'}" onclick="openExpenseEdit('${e.id}')"><div class="li-head"><div><div class="li-title">${esc(e.category)}${e.desc?' — '+esc(e.desc):''}</div><div class="meta">Data spesa: ${it(parseISO(e.date))}<br>Mese budget: ${isCard?monthName(parseISO(creditMonthKey(e)+'-01')):monthName(parseISO(e.date))}<br>${isCard?'Scala saldo: '+it(creditDate(e)):'Bancomat / conto immediato'}</div><span class="tag ${isCard?'red':'orange'}">${isCard?'Carta credito':'Bancomat / conto'}</span></div><div class="amt">${euro(e.amount)}</div></div></div>`}
+function fixCard(f){let occ=fixedOcc(f)[0],pay=fixedPaymentOcc(f)[0],base=monthName(parseISO(f.startDate)),fine=f.endDate?it(parseISO(f.endDate)):'senza scadenza',isCard=f.method==='fineco_credit',spread=!!f.spreadMonthly&&freqMonths(f.frequency)>1,note=occ?`<br>Nel mese attivo: ${occ.monthLabel} · quota budget ${euro(occ.amount)}`:'<br>Non cade nel mese attivo · non scala questo budget';if(spread){note+=`<br>Pagamento reale: ${euro(f.amount)} ogni ${freqLabel(f.frequency).toLowerCase()}${pay?' · prossimo movimento '+it(pay.accountingDate instanceof Date?pay.accountingDate:parseISO(pay.accountingDate)):''}`;}else if(occ){note=`<br>Nel mese attivo: ${occ.monthLabel} · scala il ${it(occ.accountingDate instanceof Date?occ.accountingDate:parseISO(occ.accountingDate))}`;}return`<div class="list-item fixed ${isCard?'payment-credit':'payment-immediate'}" onclick="openFixedEdit('${f.id}')"><div class="li-head"><div><div class="li-title">${esc(f.name)}</div><div class="meta">${freqLabel(f.frequency)} · ${esc(f.category)}<br>Mese base: ${base}<br>Fino al giorno: ${fine}${note}</div><span class="tag ${spread?'green':(isCard?'red':'orange')}">${spread?'Accantonata mensilmente':(isCard?'Fissa carta credito':'Fissa bancomat/conto')}</span></div><div class="amt">${spread&&occ?euro(occ.amount):euro(f.amount)}</div></div></div>`}
+
+function methodTag(m){return m==='fineco_credit'?'<span class="tag red">Carta credito</span>':'<span class="tag orange">Bancomat / conto</span>'}
+function reconcileRow(x){let dateTxt=x.method==='fineco_credit'?`Data spesa: ${it(parseISO(x.date))}<br>Scala saldo: ${it(parseISO(x.accountingDate))}`:`Data spesa: ${it(parseISO(x.date))}`;return `<div class="list-item ${x.method==='fineco_credit'?'payment-credit':'payment-immediate'}"><div class="li-head"><div><div class="li-title">${esc(x.kind)} — ${esc(x.label)}</div><div class="meta">${esc(x.category||'')}<br>${dateTxt}<br>Mese budget: ${monthName(parseISO(x.budgetMonth+'-01'))}</div>${methodTag(x.method)}</div><div class="amt">${euro(x.amount)}</div></div></div>`}
+function reconcileHTML(d){let rows=d.budgetRows||[];let sum=rows.reduce((s,x)=>s+Number(x.amount||0),0);let head=`<div class="subcard" style="margin-bottom:10px"><div class="small2"><b>Totale conteggiato:</b> ${euro(sum)}<br><b>Controllo:</b> questo totale deve coincidere con “già usato / impegnato”.</div></div>`;return head+(rows.length?rows.map(reconcileRow).join(''):'<div class="note">Nessun movimento conteggiato nel budget del mese.</div>')}
+function outsideHTML(d){let rows=d.allOutside||[];return rows.length?rows.map(reconcileRow).join(''):'<div class="note">Nessun movimento fuori dal mese selezionato.</div>'}
+function exportBackup(){let blob=new Blob([JSON.stringify({app:'G12 Money',version:'Mese solare v5.10 APCOA mensile 156' ,...state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`g12_money_mese_solare_${state.activeMonth}.json`;a.click();URL.revokeObjectURL(url)}
+async function importBackup(ev){let f=ev.target.files[0];if(!f)return;try{state=normalize(JSON.parse(await f.text()));persist();fillCats();render();alert('Backup importato.')}catch(e){alert('Import fallito.')}ev.target.value=''}function importManual(){try{state=normalize(JSON.parse(manualJson.value));persist();fillCats();render();alert('Backup importato.')}catch(e){alert('JSON non valido.')}}
+function drawChart(d){let c=trendChart,ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),ratio=devicePixelRatio||1;c.width=rect.width*ratio;c.height=240*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);let w=rect.width,h=240,pL=38,pR=16,pT=14,pB=30,maxY=Math.max(d.budget,d.projection,d.vt,1)*1.18,X=day=>pL+(w-pL-pR)*((day-1)/Math.max(1,d.days-1)),Y=v=>h-pB-(h-pT-pB)*(v/maxY);ctx.clearRect(0,0,w,h);
+// background zones
+let budgetY=Y(d.budget);ctx.fillStyle='rgba(22,163,74,.07)';ctx.fillRect(pL,pT,w-pL-pR,budgetY-pT);ctx.fillStyle='rgba(220,38,38,.06)';ctx.fillRect(pL,budgetY,w-pL-pR,h-pB-budgetY);
+// grid
+ctx.strokeStyle='#e5e7eb';ctx.lineWidth=1;ctx.setLineDash([]);for(let i=0;i<=4;i++){let y=pT+(h-pT-pB)*i/4;ctx.beginPath();ctx.moveTo(pL,y);ctx.lineTo(w-pR,y);ctx.stroke()}for(let day of [1,8,15,22,d.days]){ctx.beginPath();ctx.moveTo(X(day),pT);ctx.lineTo(X(day),h-pB);ctx.stroke()}
+// axes labels
+ctx.fillStyle='#64748b';ctx.font='10px -apple-system,BlinkMacSystemFont,Segoe UI';ctx.fillText('0',pL-14,h-pB+4);ctx.fillText(Math.round(maxY)+'€',pL-32,pT+4);ctx.fillText('1',X(1)-3,h-10);ctx.fillText(String(d.days),X(d.days)-8,h-10);
+// budget ceiling
+ctx.strokeStyle='#dc2626';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(pL,budgetY);ctx.lineTo(w-pR,budgetY);ctx.stroke();
+// planned line
+ctx.strokeStyle='#94a3b8';ctx.lineWidth=3;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(X(1),Y(d.baseDaily));ctx.lineTo(X(d.days),Y(d.budget));ctx.stroke();ctx.setLineDash([]);
+// actual cumulative line
+let actualColor=d.forecastStatus==='red'?'#dc2626':d.forecastStatus==='yellow'?'#d97706':'#16a34a';ctx.strokeStyle=actualColor;ctx.lineWidth=4;ctx.beginPath();let maxActualDay=d.isFuture?0:(d.isPast?d.days:Math.max(1,d.elapsed));for(let day=1;day<=Math.max(1,maxActualDay);day++){let val=d.cumul[day-1]||0;if(day===1)ctx.moveTo(X(day),Y(val));else ctx.lineTo(X(day),Y(val))}ctx.stroke();
+// projection from today
+if(!d.isFuture && !d.isPast && d.elapsed>0){ctx.strokeStyle='#d97706';ctx.lineWidth=3;ctx.setLineDash([8,5]);ctx.beginPath();ctx.moveTo(X(d.elapsed),Y(d.vt));ctx.lineTo(X(d.days),Y(d.projection));ctx.stroke();ctx.setLineDash([])}
+// today vertical line
+if(!d.isFuture && !d.isPast){ctx.strokeStyle='rgba(15,23,42,.35)';ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(X(Math.max(1,d.elapsed)),pT);ctx.lineTo(X(Math.max(1,d.elapsed)),h-pB);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#0f172a';ctx.font='11px -apple-system,BlinkMacSystemFont,Segoe UI';ctx.fillText('oggi',X(Math.max(1,d.elapsed))-10,pT+12)}
+// points
+ctx.fillStyle=actualColor;if(!d.isFuture){let day=d.isPast?d.days:Math.max(1,d.elapsed);ctx.beginPath();ctx.arc(X(day),Y(d.vt),5,0,Math.PI*2);ctx.fill()}ctx.fillStyle='#0f172a';ctx.font='12px -apple-system,BlinkMacSystemFont,Segoe UI';ctx.fillText('budget '+euro(d.budget),pL+4,budgetY-6);
+let txt=`Binario mese: usati/impegnati ${euro(d.committed)} su ${euro(d.budgetGross)}. Spendibile reale ${euro(d.rem)}. Quota oggi ${euro(d.dailyQuotaUsableToday)}. Se oggi non spendi altro accumuli +${euro(d.accumulationIfNoMoreToday)}.`;chartText.textContent=txt}
+function andamentoHTML(d){
+let budgetCls=d.lane1Status||'green';
+let budgetLabel=budgetCls==='red'?'LIMITE SUPERATO':budgetCls==='yellow'?'PERICOLO SFORAMENTO':'IN BUDGET';
+let spentPct=Math.max(0,Math.min(100,d.committed/Math.max(1,d.budgetGross)*100));
+let budgetGuidance=budgetCls==='green'
+ ? `Sei nel binario oggi: hai speso ${euro(d.todayImmediateSpent)} su quota ${euro(d.dailyQuotaFromToday)}. Residuo mese ${euro(d.rem)}.`
+ : budgetCls==='yellow'
+ ? `Attenzione: hai già consumato buona parte della quota di oggi. Speso ${euro(d.todayImmediateSpent)} su ${euro(d.dailyQuotaFromToday)}.`
+ : `Limite giornaliero superato o residuo negativo: speso oggi ${euro(d.todayImmediateSpent)} su quota ${euro(d.dailyQuotaFromToday)}. Blocca extra.`;
+let accCls=d.accumulationIfNoMoreToday>0?'green':(d.todayImmediateSpent>d.dailyQuotaFromToday?'red':'yellow');
+let accLabel=accCls==='green'?'CREDITO POTENZIALE OGGI':accCls==='red'?'QUOTA OGGI SUPERATA':'NESSUN CREDITO OGGI';
+let accPct=Math.max(0,Math.min(100,(d.accumulationIfNoMoreToday/Math.max(1,d.dailyQuotaFromToday))*100));
+let accGuidance=accCls==='green'
+ ? `Se oggi non spendi altro, da domani aggiungi ${euro(d.accumulationIfNoMoreToday)} al tuo margine.`
+ : accCls==='red'
+ ? `Oggi hai già speso oltre la quota disponibile: il margine di oggi è consumato.`
+ : `Oggi non stai creando credito ulteriore.`;
+return `<div class="lane"><div class="lane-head"><div><div class="lane-title">Binario 1 · budget giornaliero</div><div class="lane-main">${budgetLabel}</div><div class="lane-sub">${budgetGuidance}</div></div><span class="lane-pill ${budgetCls}">${euro(d.dailyQuotaUsableToday)} oggi</span></div>
+<div class="lanebar"><span class="${budgetCls}" style="width:${spentPct}%"></span></div>
+<div class="simple-grid" style="margin-top:12px">
+  <div class="simple-box"><div class="label">Budget mese</div><div class="num">${euro(d.budgetGross)}</div></div>
+  <div class="simple-box orange"><div class="label">Già usato/impegnato</div><div class="num">${euro(d.committed)}</div></div>
+  <div class="simple-box green"><div class="label">Residuo mese</div><div class="num">${euro(d.rem)}</div></div>
+  <div class="simple-box ${budgetCls}"><div class="label">Quota da oggi</div><div class="num">${euro(d.dailyQuotaFromToday)}/g</div></div>
+</div>
+<div class="one-line"><b>Regola:</b> residuo mese ÷ giorni mancanti. Verde = dentro budget; arancione = pericolo sforamento; rosso = limite superato.</div>
+<div class="one-line"><b>Dettaglio:</b> budget ${euro(d.budgetGross)} − fisse ${euro(d.fixedScheduledMonth)} − carta credito ${euro(d.cardScheduledMonth)} − variabili bancomat ${euro(d.variableImmediateMonth)} = residuo ${euro(d.rem)}.</div></div>
+
+<div class="lane"><div class="lane-head"><div><div class="lane-title">Binario 2 · accumulo quota non spesa</div><div class="lane-main">${accLabel}</div><div class="lane-sub">${accGuidance}</div></div><span class="lane-pill ${accCls}">+${euro(d.accumulationIfNoMoreToday)}</span></div>
+<div class="lanebar"><span class="${accCls}" style="width:${accPct}%"></span></div>
+<div class="simple-grid" style="margin-top:12px">
+  <div class="simple-box"><div class="label">Quota teorica variabili</div><div class="num">${euro(d.baseVariableDaily)}/g</div></div>
+  <div class="simple-box orange"><div class="label">Speso oggi</div><div class="num">${euro(d.todayImmediateSpent)}</div></div>
+  <div class="simple-box green"><div class="label">Credito potenziale oggi</div><div class="num">${euro(d.accumulationIfNoMoreToday)}</div></div>
+  <div class="simple-box ${d.accumulationIfNoMoreToday>0?'green':'red'}"><div class="label">Se oggi non spendi altro</div><div class="num">+${euro(d.accumulationIfNoMoreToday)}</div></div>
+</div>
+<div class="one-line"><b>Domani partiresti con:</b> +${euro(d.accumulationTomorrow)} di credito, oltre alla nuova quota giornaliera ricalcolata.</div>
+<div class="one-line"><b>Regola:</b> il secondo binario non punisce i giorni passati: se oggi spendi meno della quota, la differenza diventa credito da domani.</div></div>`}
+function render(){let d=data(),un=!!state.ui.balanceUnlocked,hidden='••••';monthTitle.textContent=monthName(d.r.start);topIncome.textContent=un?euro(d.income||d.expectedIncome).replace(',00',''):hidden;topFixed.textContent=euro(d.committed).replace(',00','');topBudget.textContent=euro(d.budgetGross).replace(',00','');topImmediate.textContent=euro(d.variableImmediateMonth).replace(',00','');topRemain.textContent=euro(d.rem).replace(',00','');topBalance.textContent=un?euro(d.balance).replace(',00',''):hidden;dailyLeft.textContent=euro(d.todayRoom).replace(',00','');document.querySelector('.big-title').textContent='Oggi puoi spendere';let st=d.lane1Status==='green'?'green':d.lane1Status==='red'?'red':'yellow';document.querySelector('.big').className='big '+st;statusPill.className='status '+st;statusPill.textContent=st==='green'?'Dentro budget':st==='red'?'Limite superato':'Pericolo sforamento';barFill.className=st;barFill.style.width=Math.max(0,Math.min(100,d.committed/Math.max(1,d.budgetGross)*100))+'%';bigNote.textContent=`Binario 1: puoi spendere ${euro(d.dailyQuotaUsableToday)} oggi. Quota da oggi a fine mese: ${euro(d.dailyQuotaFromToday)}/giorno. Binario 2: se oggi non spendi altro accumuli ${euro(d.accumulationIfNoMoreToday)} per domani.`;if(typeof andamentoFrame!=='undefined')andamentoFrame.innerHTML=andamentoHTML(d);if(typeof bankReport!=='undefined')bankReport.innerHTML=bankReportHTML();if(typeof reconcileList!=='undefined')reconcileList.innerHTML=reconcileHTML(d);if(typeof outsideList!=='undefined')outsideList.innerHTML=outsideHTML(d);if(typeof monthFrame!=='undefined')monthFrame.innerHTML=`<div class="small2"><b>Mese:</b> ${monthName(d.r.start)}<br><b>Budget stanziato:</b> ${euro(d.budgetGross)}<br><b>Già usato/impegnato:</b> ${euro(d.committed)}<br><b>Spendibile ora:</b> ${euro(d.rem)}<br><b>Al giorno da oggi:</b> ${euro(d.todayRoom)} oggi<br><br><b>Regola carta:</b> scala il budget del mese di competenza; scala il saldo conto solo il giorno 10.</div>`;fixedList.innerHTML=state.fixed.slice().sort((a,b)=>fixedOcc(b).length-fixedOcc(a).length).map(fixCard).join('')||'<div class="note">Nessuna spesa fissa.</div>';if(typeof incomeList!=='undefined')incomeList.innerHTML=state.incomes.filter(i=>incomeInMonth(i)).map(i=>incomeCard(i,un)).join('')||'<div class="note">Nessuna entrata reale nel mese attivo.</div>';let rvm=document.getElementById('recentVariableMenu');if(rvm&&!rvm.classList.contains('hidden'))rvm.innerHTML=recentVariablesHTML();try{drawChart(d)}catch(e){}}
+
+
+function openExpenseEdit(id){
+  const e=state.expenses.find(x=>x.id===id);
+  if(!e) return;
+  editExpId.value=e.id;
+  editExpDate.value=e.date;
+  editExpAmount.value=e.amount;
+  editExpCategory.value=e.category;
+  editExpMethod.value=e.method;
+  editExpDesc.value=e.desc||'';
+  preview(e.date,e.method,'editExpPreview');
+  editExpenseModal.classList.remove('hidden');
+}
+function closeExpenseEdit(){editExpenseModal.classList.add('hidden')}
+function updateExpense(){
+  const id=editExpId.value;
+  const i=state.expenses.findIndex(x=>x.id===id);
+  if(i<0) return;
+  const amount=num(editExpAmount.value);
+  if(!editExpDate.value || !amount){alert('Inserisci data e importo.'); return;}
+  state.expenses[i]={
+    id,
+    date:editExpDate.value,
+    amount,
+    category:editExpCategory.value,
+    method:editExpMethod.value,
+    desc:editExpDesc.value||'',
+    necessary:true,
+    planned:true
+  };
+  persist();
+  closeExpenseEdit();
+  render();
+}
+function deleteExpense(){
+  const id=editExpId.value;
+  if(!confirm('Cancellare questa uscita?')) return;
+  state.expenses=state.expenses.filter(x=>x.id!==id);
+  persist();
+  closeExpenseEdit();
+  render();
+}
+function openFixedEdit(id){
+  const f=state.fixed.find(x=>x.id===id);
+  if(!f) return;
+  editFixId.value=f.id;
+  editFixName.value=f.name||'Spesa fissa';
+  editFixAmount.value=f.amount;
+  editFixStartDate.value=f.startDate;
+  editFixEndDate.value=f.endDate||'';
+  editFixFrequency.value=f.frequency;
+  editFixCategory.value=f.category;
+  editFixMethod.value=f.method;
+  editFixSpreadMonthly.checked=!!f.spreadMonthly;
+  editFixedModal.classList.remove('hidden');
+}
+function closeFixedEdit(){editFixedModal.classList.add('hidden')}
+function updateFixed(){
+  const id=editFixId.value;
+  const i=state.fixed.findIndex(x=>x.id===id);
+  if(i<0) return;
+  const amount=Number(editFixAmount.value);
+  if(!editFixStartDate.value || !amount){alert('Inserisci data e importo.'); return;}
+  state.fixed[i]={
+    id,
+    name:editFixName.value||'Spesa fissa',
+    amount,
+    startDate:editFixStartDate.value,
+    endDate:editFixEndDate.value||'',
+    frequency:editFixFrequency.value,
+    category:editFixCategory.value,
+    method:editFixMethod.value,
+    active:true,
+    spreadMonthly:!!editFixSpreadMonthly.checked
+  };
+  persist();
+  closeFixedEdit();
+  render();
+}
+function deleteFixed(){
+  const id=editFixId.value;
+  if(!confirm('Cancellare questa spesa fissa?')) return;
+  state.fixed=state.fixed.filter(x=>x.id!==id);
+  persist();
+  closeFixedEdit();
+  render();
+}
+
+document.addEventListener('input',e=>{if(e.target.id==='expDate'||e.target.id==='expMethod')preview(expDate.value,expMethod.value,'expPreview');if(e.target.id==='editExpDate'||e.target.id==='editExpMethod')preview(editExpDate.value,editExpMethod.value,'editExpPreview')});
+window.addEventListener('resize',()=>drawChart(data()));
+window.addEventListener('focus',()=>syncCalendarDate(true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCalendarDate(true)});
+setInterval(()=>syncCalendarDate(true),60000);
+editExpenseModal.addEventListener('click',e=>{if(e.target.id==='editExpenseModal')closeExpenseEdit()});
+editFixedModal.addEventListener('click',e=>{if(e.target.id==='editFixedModal')closeFixedEdit()});
+syncCalendarDate(false);scheduleCalendarRefresh();fillCats();resetExpenseForm();resetFixedForm();resetSettingsView();render();
+</script></body></html>
